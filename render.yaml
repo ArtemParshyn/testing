@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: stayflow-ai-booking
+    runtime: python
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    startCommand: gunicorn config.wsgi:application
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.3
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_ALLOWED_HOSTS
+        value: .onrender.com
+      - key: OPENROUTER_MODEL
+        value: openai/gpt-5.4-nano
+      - key: OPENROUTER_APP_NAME
+        value: StayFlow AI Booking
+      - key: OPENROUTER_SITE_URL
+        value: https://stayflow-ai-booking.onrender.com
+      - key: OPENROUTER_API_KEY
+        sync: false

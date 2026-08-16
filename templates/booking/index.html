@@ -1,0 +1,103 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Ответ гостю с учётом статуса бронирования">
+    <title>Ответ гостю — бронирование 2048</title>
+    <link rel="stylesheet" href="{% static 'booking/app.css' %}">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-inner">
+            <a class="wordmark" href="/">Ключи</a>
+            <nav class="breadcrumbs" aria-label="Навигация">
+                <span>Бронирования</span>
+                <span class="separator">/</span>
+                <strong>№ 2048</strong>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page">
+        <div class="page-heading">
+            <div>
+                <p class="overline">Бронирование № 2048</p>
+                <h1>Ответ гостю</h1>
+                <p class="subtitle">Подготовьте ответ на вопрос о заселении с учётом полученных документов.</p>
+            </div>
+            <div class="booking-state"><span></span> Бронь активна</div>
+        </div>
+
+        <section class="work-area">
+            <div class="form-column">
+                <section class="field-group" aria-labelledby="passport-title">
+                    <div class="field-heading">
+                        <div>
+                            <h2 id="passport-title">Статус паспорта</h2>
+                            <p>Выберите текущий статус документа</p>
+                        </div>
+                        <span id="status-pill" class="status-pill status-missing">Не получен</span>
+                    </div>
+
+                    <div class="status-toggle" role="radiogroup" aria-label="Статус паспорта">
+                        <label class="status-option active" id="option-missing">
+                            <input type="radio" name="passport" value="false" checked>
+                            <span class="radio-mark" aria-hidden="true"></span>
+                            <span><strong>Не получен</strong><small>Гость ещё не предоставил документ</small></span>
+                        </label>
+                        <label class="status-option" id="option-received">
+                            <input type="radio" name="passport" value="true">
+                            <span class="radio-mark" aria-hidden="true"></span>
+                            <span><strong>Получен</strong><small>Документ принят и проверен</small></span>
+                        </label>
+                    </div>
+                </section>
+
+                <section class="field-group message-group" aria-labelledby="message-title">
+                    <div class="field-heading">
+                        <div>
+                            <h2 id="message-title">Сообщение гостя</h2>
+                            <p>Можно использовать пример или написать свой вопрос</p>
+                        </div>
+                    </div>
+
+                    <form id="guest-form">
+                        {% csrf_token %}
+                        <label class="sr-only" for="guest-message">Сообщение гостя</label>
+                        <textarea id="guest-message" maxlength="1000" rows="5" placeholder="Введите сообщение гостя" required>Как мне заселиться?</textarea>
+                        <div class="form-footer">
+                            <div class="examples" aria-label="Примеры сообщений">
+                                <button type="button" data-message="Как мне заселиться?">Как мне заселиться?</button>
+                                <button type="button" data-message="Что мне делать дальше?">Что делать дальше?</button>
+                            </div>
+                            <button class="submit-button" type="submit">
+                                <span class="button-label">Получить ответ ИИ</span>
+                                <span class="loader" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+
+            <aside class="response-column" aria-labelledby="answer-title">
+                <div class="response-heading">
+                    <h2 id="answer-title">Ответ гостю</h2>
+                    <span>Черновик</span>
+                </div>
+                <div id="response-panel" class="response-panel" aria-live="polite">
+                    <p id="ai-answer" class="response-text">Ответ появится здесь после отправки сообщения.</p>
+                </div>
+                <p class="response-note">Перед отправкой гостю проверьте текст и детали бронирования.</p>
+            </aside>
+        </section>
+
+        <footer class="page-footer">
+            Модель получает только сообщение гостя и текущий статус паспорта.
+        </footer>
+    </main>
+
+    <script src="{% static 'booking/app.js' %}" defer></script>
+</body>
+</html>
